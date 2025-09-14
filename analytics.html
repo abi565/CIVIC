@@ -1,0 +1,117 @@
+<html><head>
+<meta charset="utf-8"/>
+<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Inter%3Awght%40400%3B500%3B600%3B700%3B900&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900" onload="this.rel='stylesheet'" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<title>Stitch Design</title>
+<link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style type="text/tailwindcss">
+      :root {
+        --primary-color: #137fec;
+        --primary-hover-color: #0b69c4;
+      }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900" style='font-family: Inter, "Noto Sans", sans-serif;'>
+<div class="relative flex size-full min-h-screen flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-gray-200 bg-white px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="size-8 text-[var(--primary-color)]">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M6 6H42L36 24L42 42H6L12 24L6 6Z" fill="currentColor"></path></svg>
+</div>
+<h1 class="text-xl font-bold tracking-tight">ReportIt</h1>
+</div>
+<nav class="hidden md:flex items-center gap-2">
+<a class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 rounded-md transition-colors" href="#">Dashboard</a>
+<a class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 rounded-md transition-colors" href="#">Reports</a>
+<a class="px-4 py-2 text-sm font-bold text-[var(--primary-color)] bg-[var(--primary-color)]/10 rounded-md transition-colors" href="#">Analytics</a>
+<a class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 rounded-md transition-colors" href="#">Settings</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="relative rounded-full p-2 hover:bg-gray-100">
+<span class="material-symbols-outlined text-gray-600">notifications</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-white ring-2 ring-gray-200" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBwcC7zXlCGR7mSt2LkrBarUly-vUUZQ7vyx_nryFPpaNSvJgOQoLoWJ9VZ7NSQyp4QNkRUsEOWbvDuxU36Sfy1Ef5i9BjwY1sltFcyz2VD0iNpbKcnx37uXkYLz7aIwGLWJokvnJOdiGiQ4Z6BMFkdV-enxWsmju0PDgIVB7wYzjMsFlHTkV3Oa9Z9RWTIICkvV7DmBmpnpUf60KABRn_xiv7CFYMIz8Fhm7Ju1xU_jazL54W63I1b44OOdAN20TceGnECLbkrZ0Q");'></div>
+</div>
+</header>
+<main class="flex-1 bg-gray-50 px-4 py-8 sm:px-6 lg:px-8">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col gap-8">
+<header class="flex flex-wrap items-center justify-between gap-4">
+<h1 class="text-3xl font-bold tracking-tight text-gray-900">Analytics</h1>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50">
+<span class="material-symbols-outlined text-base">calendar_today</span>
+<span>Last 30 days</span>
+<span class="material-symbols-outlined text-base">expand_more</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[var(--primary-color)] rounded-md hover:bg-[var(--primary-hover-color)]">
+<span class="material-symbols-outlined text-base">download</span>
+<span>Export</span>
+</button>
+</div>
+</header>
+<section class="grid grid-cols-1 gap-8 lg:grid-cols-3">
+<div class="lg:col-span-2 bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
+<h2 class="text-lg font-semibold text-gray-900 mb-4">Issues by Category</h2>
+<div class="h-80">
+<div class="grid h-full grid-flow-col gap-6 grid-rows-[1fr_auto] items-end justify-items-center px-3">
+<div class="w-full rounded-t-md bg-[var(--primary-color)]/20 hover:bg-[var(--primary-color)]/40 transition-colors" style="height: 40%;"><span class="sr-only">40</span></div>
+<p class="text-sm font-medium text-gray-600">Potholes</p>
+<div class="w-full rounded-t-md bg-[var(--primary-color)]/20 hover:bg-[var(--primary-color)]/40 transition-colors" style="height: 70%;"><span class="sr-only">70</span></div>
+<p class="text-sm font-medium text-gray-600">Streetlights</p>
+<div class="w-full rounded-t-md bg-[var(--primary-color)]/20 hover:bg-[var(--primary-color)]/40 transition-colors" style="height: 20%;"><span class="sr-only">20</span></div>
+<p class="text-sm font-medium text-gray-600">Garbage</p>
+<div class="w-full rounded-t-md bg-[var(--primary-color)]/20 hover:bg-[var(--primary-color)]/40 transition-colors" style="height: 70%;"><span class="sr-only">70</span></div>
+<p class="text-sm font-medium text-gray-600">Traffic</p>
+<div class="w-full rounded-t-md bg-[var(--primary-color)]/20 hover:bg-[var(--primary-color)]/40 transition-colors" style="height: 30%;"><span class="sr-only">30</span></div>
+<p class="text-sm font-medium text-gray-600">Water Leaks</p>
+<div class="w-full rounded-t-md bg-[var(--primary-color)]/20 hover:bg-[var(--primary-color)]/40 transition-colors" style="height: 100%;"><span class="sr-only">100</span></div>
+<p class="text-sm font-medium text-gray-600">Graffiti</p>
+</div>
+</div>
+</div>
+<div class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
+<h2 class="text-lg font-semibold text-gray-900 mb-4">Issue Status Distribution</h2>
+<div class="flex items-center justify-center h-80">
+<div class="relative size-56">
+<svg class="size-full" viewBox="0 0 36 36">
+<path class="stroke-current text-yellow-500" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-dasharray="40, 100" stroke-width="3"></path>
+<path class="stroke-current text-blue-500" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-dasharray="35, 100" stroke-dashoffset="-40" stroke-width="3"></path>
+<path class="stroke-current text-green-500" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-dasharray="25, 100" stroke-dashoffset="-75" stroke-width="3"></path>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-3xl font-bold">235</span>
+<span class="text-sm text-gray-500">Total Issues</span>
+</div>
+</div>
+</div>
+<div class="mt-4 flex justify-center gap-4 text-sm">
+<div class="flex items-center gap-2">
+<span class="size-3 rounded-full bg-yellow-500"></span>
+<span>Pending</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-3 rounded-full bg-blue-500"></span>
+<span>In Progress</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-3 rounded-full bg-green-500"></span>
+<span>Resolved</span>
+</div>
+</div>
+</div>
+</section>
+<section class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
+<h2 class="text-lg font-semibold text-gray-900 mb-4">Issue Locations Heatmap</h2>
+<div class="w-full aspect-[2/1] bg-center bg-no-repeat bg-cover rounded-lg object-cover" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBXz2fXNorda2gOv9CDlaMzRUNYFTj3amHprPx1VK1dUU_Byb3ltng5mKYyh_R8IquYmec-31FpO02grN0jbUSkgMLHpsdsCV5ar6T6SyII5V0f0w60AbD5uvHHJRzESlV-GJltk-BQ5DMa155N9jDeCbw0LXQFKib8NOP7YQ2T1LbOOLxUvMiJM6H5WLENJAQwjZpreR8t5fwjQicRuno8p3G9f1cgKjUNzUcz8Y1B2gWqKLJoPOgdzsCXO0VKBfhubmtgvJi3XgU");'></div>
+</section>
+</div>
+</div>
+</main>
+</div>
+</div>
+
+</body></html>

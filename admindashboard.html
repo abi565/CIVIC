@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Report Center Dashboard</title>
+  <link rel="stylesheet" href="admindashboard.css">
+</head>
+<body>
+<div class="container">
+  <aside class="sidebar">
+    <div class="profile">
+      <div class="avatar">R</div>
+      <div>
+        <h1 class="title">Report Center</h1>
+        <p class="subtitle">Admin</p>
+      </div>
+    </div>
+    <nav class="menu">
+      <a href="admindashboard.html" class="menu-item active">Dashboard</a>
+      <a href="analytics.html" class="menu-item">Report Analytics</a>
+      <a href="users.html" class="menu-item">Users</a>
+      <a href="settings.html" class="menu-item">Settings</a>
+      <a href="notifications.html" class="menu-item">Notifications</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <h2 class="heading">Dashboard</h2>
+
+    <div class="stats">
+      <div class="card">
+        <p class="label">Total Reports</p>
+        <p class="value">120</p>
+      </div>
+      <div class="card">
+        <p class="label">Pending</p>
+        <p class="value">30</p>
+      </div>
+      <div class="card">
+        <p class="label">In Progress</p>
+        <p class="value">45</p>
+      </div>
+      <div class="card">
+        <p class="label">Resolved</p>
+        <p class="value">45</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="reports">
+        <h3 class="subheading">All Reports</h3>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Report ID</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Location</th>
+                <th>Status</th>
+                <th>Reporter</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#12345</td>
+                <td>Pothole on Elm Street</td>
+                <td>Road Maintenance</td>
+                <td>Elm Street</td>
+                <td><span class="badge pending">Pending</span></td>
+                <td>Ethan Harper</td>
+              </tr>
+              <tr>
+                <td>#12346</td>
+                <td>Broken Streetlight</td>
+                <td>Public Safety</td>
+                <td>Oak Avenue</td>
+                <td><span class="badge progress">In Progress</span></td>
+                <td>Olivia Bennett</td>
+              </tr>
+              <tr>
+                <td>#12347</td>
+                <td>Graffiti on Building</td>
+                <td>Vandalism</td>
+                <td>Maple Drive</td>
+                <td><span class="badge resolved">Resolved</span></td>
+                <td>Noah Carter</td>
+              </tr>
+              <tr>
+                <td>#12348</td>
+                <td>Overflowing Trash Can</td>
+                <td>Sanitation</td>
+                <td>Pine Lane</td>
+                <td><span class="badge pending">Pending</span></td>
+                <td>Ava Thompson</td>
+              </tr>
+              <tr>
+                <td>#12349</td>
+                <td>Damaged Sidewalk</td>
+                <td>Infrastructure</td>
+                <td>Cedar Road</td>
+                <td><span class="badge progress">In Progress</span></td>
+                <td>Liam Foster</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="map">
+        <h3 class="subheading">Map View</h3>
+        <div class="map-container"></div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

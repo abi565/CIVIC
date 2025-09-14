@@ -1,0 +1,164 @@
+body {
+  font-family: 'Inter', Arial, sans-serif;
+  background: #f7f9fb;
+  color: #222;
+  margin: 0;
+  padding: 0;
+  letter-spacing: 0.01em;
+}
+
+/* Top Bar */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 32px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.app-title {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #2e7d6b;
+  letter-spacing: 0.03em;
+}
+
+.user-info {
+  font-size: 1rem;
+  color: #888;
+}
+
+/* Heading */
+.analytics-heading {
+  text-align: center;
+  padding: 32px 0 18px 0;
+  background: none;
+}
+
+.analytics-heading h2 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 600;
+  color: #2e3a59;
+}
+
+/* Status Overview (Top 4 boxes) */
+.status-overview {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  padding: 24px 32px 8px 32px;
+}
+
+.status-card {
+  background: #fff;
+  padding: 28px 18px 18px 18px;
+  border-radius: 16px;
+  text-align: center;
+  min-height: 120px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 2px 12px rgba(44,62,80,0.07);
+  transition: box-shadow 0.2s, background 0.2s, transform 0.1s;
+  position: relative;
+}
+.status-card:hover, .status-card:focus {
+  box-shadow: 0 4px 20px rgba(44,62,80,0.13);
+  background: #f0f7f4;
+  transform: translateY(-2px) scale(1.02);
+}
+
+.status-btn:active, .status-btn:focus {
+  outline: 2px solid #2e7d6b;
+  background: #e6f4f1;
+}
+/* Status Card Typography */
+.status-card h3 {
+  margin: 0 0 8px 0;
+  font-size: 1.1rem;
+  color: #2e7d6b;
+  font-weight: 600;
+}
+.status-card p {
+  font-size: 2.1rem;
+  margin: 0 0 6px 0;
+  font-weight: 700;
+  color: #2e3a59;
+}
+.status-card small {
+  color: #8fa6b2;
+  font-size: 0.98rem;
+}
+
+/* Map + Reports */
+.map-reports {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 28px;
+  padding: 24px 32px;
+  height: 520px;
+}
+
+.map-box, .reports-box {
+  background: #fff;
+  padding: 24px 18px;
+  border-radius: 16px;
+  min-height: 350px;
+  box-shadow: 0 2px 12px rgba(44,62,80,0.07);
+}
+
+.map-placeholder {
+  background: #f0f7f4;
+  height: 340px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2e7d6b;
+  font-size: 1.1rem;
+  margin: 0 auto;
+  width: 90%;
+  max-width: 700px;
+}
+
+/* Bottom Section (Gamification + Extra Box) */
+.bottom-section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  padding: 24px 32px 80px 32px;
+}
+
+.bottom-section .status-card {
+  min-height: 120px;
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+  display: flex;
+  justify-content: space-around;
+  padding: 14px 0 10px 0;
+  background: #fff;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.04);
+  z-index: 10;
+}
+
+.bottom-nav a {
+  color: #8fa6b2;
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 500;
+  padding: 0 8px;
+  transition: color 0.2s;
+}
+
+.bottom-nav a.active {
+  color: #2e7d6b;
+}
+.bottom-nav a:hover {
+  color: #2e3a59;
+}

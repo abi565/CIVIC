@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Inter%3Awght%40400%3B500%3B700%3B900&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900" onload="this.rel='stylesheet'" rel="stylesheet"/>
+<title>Issue Tracker</title>
+<link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style type="text/tailwindcss">
+      :root {
+        --primary-50: #eff6ff;
+        --primary-100: #dbeafe;
+        --primary-200: #bfdbfe;
+        --primary-300: #93c5fd;
+        --primary-400: #60a5fa;
+        --primary-500: #3b82f6;
+        --primary-600: #2563eb;
+        --primary-700: #1d4ed8;
+        --primary-800: #1e40af;
+        --primary-900: #1e3a8a;
+      }
+      .status-pending {
+        @apply bg-yellow-100 text-yellow-800;
+      }
+      .status-in-progress {
+        @apply bg-blue-100 text-blue-800;
+      }
+      .status-resolved {
+        @apply bg-green-100 text-green-800;
+      }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900" style='font-family: Inter, "Noto Sans", sans-serif;'>
+<div class="relative flex size-full min-h-screen flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-gray-200 px-10 py-4">
+<div class="flex items-center gap-4 text-gray-900">
+<svg class="h-8 w-8 text-primary-600" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"></path>
+</svg>
+<h1 class="text-xl font-bold tracking-tight">Issue Tracker</h1>
+</div>
+<div class="flex items-center gap-6">
+<nav class="flex items-center gap-6 text-sm font-medium">
+<a class="text-gray-600 hover:text-primary-600 transition-colors" href="#">Dashboard</a>
+<a class="text-primary-600 font-semibold" href="#">Reports</a>
+<a class="text-gray-600 hover:text-primary-600 transition-colors" href="#">Analytics</a>
+<a class="text-gray-600 hover:text-primary-600 transition-colors" href="#">Settings</a>
+</nav>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuACsJzSj6ifpdw9f72k-_lwEDm0FwkTo5MXzACcVk8gg8dCvEuMWsHQfA4bMtVaGfIyOQvXkQi4PokkZikLgGyqvoJjxyoC7kYGGYu1DNjO0kLAv7UuV7ZfW4p3RqD8YAdHZjOQfAlLRxEuVd46ZPqyQnc-KngUPZYkRvapXVmgRF74Z94blQBQLFu2nf-FUo7KAm2jUtOoaFVGdAD49kKcEpGmtG_fwCa4qR4C8_9VFWRMYA4Ri-L4vQRlyfct9fiOGJfN9QqtCuI");'></div>
+</div>
+</header>
+<main class="flex-1 px-4 sm:px-6 lg:px-8 py-8">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-wrap items-center justify-between gap-6 mb-8">
+<h2 class="text-3xl font-bold tracking-tight">My Reports</h2>
+<div class="flex items-center gap-4">
+<div class="relative w-full max-w-xs">
+<div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+<span class="material-symbols-outlined text-gray-400"> search </span>
+</div>
+<input class="form-input block w-full rounded-md border-gray-300 bg-white py-2 pl-10 pr-4 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm" placeholder="Search reports..." type="search"/>
+</div>
+<button class="inline-flex items-center justify-center rounded-md border border-transparent bg-primary-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2">
+                  New Report
+                </button>
+</div>
+</div>
+<div class="bg-white shadow-sm ring-1 ring-gray-900/5 sm:rounded-xl">
+<div class="overflow-x-auto">
+<table class="min-w-full divide-y divide-gray-200">
+<thead class="bg-gray-50">
+<tr>
+<th class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6" scope="col">Report</th>
+<th class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900" scope="col">Location</th>
+<th class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900" scope="col">Status</th>
+<th class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900" scope="col">Date</th>
+<th class="relative py-3.5 pl-3 pr-4 sm:pr-6" scope="col"><span class="sr-only">View</span></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-200 bg-white">
+<tr>
+<td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm sm:pl-6">
+<div class="font-medium text-gray-900">Report #12345</div>
+<div class="text-gray-500">Pothole on Main St</div>
+</td>
+<td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+<div class="bg-center bg-no-repeat aspect-video bg-cover rounded-md w-32 h-20" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDaXRaBEC3L_Fx_HYkW1cc3vTpPT_m3nTZoRyiOne0ElmC4rtGK8uu0RNjy7Wqpet2XwcEsOpSj3yOZGhIWux2oAp53EU24jdv0UHQNX_iR0wAx0hMEUgoVsVdImHOlUOBzDgWnkwNOZRi9Lwj8neOR1S2cfFahkl9QSeupsuaeowya5eJPvHG__xr2V5B2yr0dfMqrunBWQkqIJC2QWsyUycwo3C9vGYJIHCPKSgvtTNwq6Y6K8er1Kq238m2cmDYuMaiQjjZxdo0");'></div>
+</td>
+<td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+<span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium status-pending"> Pending </span>
+</td>
+<td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">2023-08-15</td>
+<td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
+<a class="text-primary-600 hover:text-primary-800" href="#">View<span class="sr-only">, Report #12345</span></a>
+</td>
+</tr>
+<tr>
+<td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm sm:pl-6">
+<div class="font-medium text-gray-900">Report #67890</div>
+<div class="text-gray-500">Broken Streetlight</div>
+</td>
+<td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+<div class="bg-center bg-no-repeat aspect-video bg-cover rounded-md w-32 h-20" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBHJAScfMY_sgagh8OBcfHM4bkObJDJ2ihQDm18imHkzsoZ8i6eCZU7ONQkjSjF758v9gpdzJ5saQjZYnlFudc42qWQhOidkqJRMHf5lq4DCGd9OkF2NFXIIPIQf0Cf8xz-cDt3rQMnKJMzcmheU-DKW-pDnxxIab_UMN5WIsQ7OzC3w_yHiG6RmMvuNM4jhtCiDyrMZq2vehPE8Wuq-7uq12ZDsIFe86tR2HBxdcTtlsHhN3Up2UeI29K7nFOJXw2uJjOGMrprLtw");'></div>
+</td>
+<td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+<span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium status-in-progress"> In Progress </span>
+</td>
+<td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">2023-08-10</td>
+<td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
+<a class="text-primary-600 hover:text-primary-800" href="#">View<span class="sr-only">, Report #67890</span></a>
+</td>
+</tr>
+<tr>
+<td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm sm:pl-6">
+<div class="font-medium text-gray-900">Report #24680</div>
+<div class="text-gray-500">Graffiti on Wall</div>
+</td>
+<td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+<div class="bg-center bg-no-repeat aspect-video bg-cover rounded-md w-32 h-20" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAV578B1vegDsocrjb4sXPdEdGsv647UzztNQaqmrQyaTtGUsny8g-K2r7S5UERSY-e6ZgiCmypCEn6S3pe7H9asfMcbRiXZDugMRXUW3urHtPjIL05h8-1MiSLSaTU9bUFht6WV6zNlX4ah9llFYHi8i2iXv6L9YIA2U3rnOLHTuImBnmwfU79mJXLn_eUMxxmmBwX5xaIcuIV1DFNQRQLeDA9SDW9eMbfo9oEkEP858EFzICLATsFccVV5FiVIW8i0tg4sHv8DVs");'></div>
+</td>
+<td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+<span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium status-resolved"> Resolved </span>
+</td>
+<td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">2023-08-05</td>
+<td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
+<a class="text-primary-600 hover:text-primary-800" href="#">View<span class="sr-only">, Report #24680</span></a>
+</td>
+</tr>
+<tr>
+<td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm sm:pl-6">
+<div class="font-medium text-gray-900">Report #13579</div>
+<div class="text-gray-500">Overgrown Bushes</div>
+</td>
+<td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+<div class="bg-center bg-no-repeat aspect-video bg-cover rounded-md w-32 h-20" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA6iP60uv0k1qhzJcNcP90n4QVjnTRFFGCpqZa-SrALwAiCLSNwZUp6X-cEU6HZVhZLfxeXSeusuz4U1fNacTw4E-AI1KEXs6RHfPtWWhtKwxw2aBOhvSlj51eMifUzycPF_aBU_BgY5jR5b3FiN4gGygUWLULz7_IKpgkH18vhFhbZ3lYlOA1mXAZ6wNWKCFfGD1XZxRh9MXf4qRBllo0UckrzWwRZRa6_-7CrruLuedZrKn57f3DrbhJuEyTfX1NQii_QoSUKVUM");'></div>
+</td>
+<td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+<span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium status-pending"> Pending </span>
+</td>
+<td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">2023-07-30</td>
+<td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
+<a class="text-primary-600 hover:text-primary-800" href="#">View<span class="sr-only">, Report #13579</span></a>
+</td>
+</tr>
+<tr>
+<td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm sm:pl-6">
+<div class="font-medium text-gray-900">Report #98765</div>
+<div class="text-gray-500">Damaged Park Bench</div>
+</td>
+<td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+<div class="bg-center bg-no-repeat aspect-video bg-cover rounded-md w-32 h-20" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDo2qAcB37GQSqC4vgeKSKOngsvtNM_fuyn3_Mm2sbvdIxTaJr7zCRzU6TZbzkgYTm9Al65xBMmKMJXymFtof03koAM2nmh7ax7OHpkoM_9FBghPTymPWw-c3GktrA5hD2x85fs_mW1Fefsdo-wusQ4RykYhMTQ6m4HGi9JYX1gENYXEx7yZmI-wW0quSXkeV8dgn-5ZxCE_AIpwuxf5u2HwY53MTUlUp0EbvbK4bEAPTWLyh1BnyB0q8uc_pteqyJcoc728CQA2Ks");'></div>
+</td>
+<td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+<span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium status-in-progress"> In Progress </span>
+</td>
+<td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">2023-07-25</td>
+<td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
+<a class="text-primary-600 hover:text-primary-800" href="#">View<span class="sr-only">, Report #98765</span></a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+<script>
+const tableBody = document.querySelector("tbody");
+
+function loadReports() {
+  const reports = JSON.parse(localStorage.getItem("reports") || "[]");
+  
+  if (!tableBody) return;
+
+  tableBody.innerHTML = ""; // Clear existing rows
+
+  reports.forEach((report) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm sm:pl-6">
+        <div class="font-medium text-gray-900">Report #${report.id}</div>
+        <div class="text-gray-500">${report.title || report.description}</div>
+      </td>
+      <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">${report.location || "N/A"}</td>
+      <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${
+          report.status === "Pending"
+            ? "status-pending"
+            : report.status === "In Progress"
+            ? "status-in-progress"
+            : "status-resolved"
+        }">${report.status}</span>
+      </td>
+      <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">${report.date}</td>
+      <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
+        <a class="text-primary-600 hover:text-primary-800" href="#">View<span class="sr-only">, Report #${report.id}</span></a>
+      </td>
+    `;
+    tableBody.appendChild(tr);
+  });
+}
+
+// Load reports on page load
+loadReports();
+</script>
+
+
+</body></html>

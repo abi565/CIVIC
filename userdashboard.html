@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicReport Dashboard</title>
+  <link rel="stylesheet" href="userdashboard.css">
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="top-bar">
+    <h1 class="app-title">CivicReport</h1>
+    <div class="user-info">
+      <span>Abinaya i</span> | <span>abiioff565@gmail.com</span> <span>👤</span>
+    </div>
+  </header>
+
+  <!-- Heading -->
+  <section class="analytics-heading">
+    <h2>Report Analytics of Your Area</h2>
+  </section>
+
+  <!-- Status Overview (Top 4 Boxes) -->
+  <section class="status-overview">
+    <button class="status-card status-btn" id="totalReportsBtn" type="button">
+      <h3>Total Reports</h3>
+      <p id="totalReportsCount">0</p>
+      <small>All reported issues</small>
+    </button>
+    <button class="status-card status-btn" id="pendingReportsBtn" type="button">
+      <h3>Pending</h3>
+      <p id="pendingReportsCount">0</p>
+      <small>Awaiting review</small>
+    </button>
+    <button class="status-card status-btn" id="inProgressReportsBtn" type="button">
+      <h3>In Progress</h3>
+      <p id="inProgressReportsCount">0</p>
+      <small>Being addressed</small>
+    </button>
+    <button class="status-card status-btn" id="resolvedReportsBtn" type="button">
+      <h3>Resolved</h3>
+      <p id="resolvedReportsCount">0</p>
+      <small>Successfully fixed</small>
+    </button>
+  </section>
+
+  <!-- Report Count Display -->
+  <section id="reportCountDisplay" style="text-align:center; margin: 10px 0; font-size:1.2rem; color:#3ecf8e;"></section>
+  </section>
+
+  <!-- Map + Reports -->
+  <section class="map-reports">
+    <div class="map-box">
+      <h3>Issue Locations</h3>
+      <p>Interactive map showing reported issues</p>
+      <div class="map-placeholder">Map Integration <br> Coming soon with Leaflet.js</div>
+    </div>
+    <div class="reports-box">
+      <h3>Recent Reports</h3>
+      <p>No reports yet</p>
+      <small>Be the first to report an issue!</small>
+    </div>
+  </section>
+
+  <!-- Bottom Section (Gamification + Extra Card) -->
+  <section class="bottom-section">
+    <div class="status-card">
+      <h3>Rewards</h3>
+      <p>You have earned <strong>0 points 🎉</strong></p>
+    </div>
+    <div class="status-card">
+      <h3>Leaderboard</h3>
+      <p>Top 10 this week</p>
+    </div>
+    <div class="status-card">
+      <h3>Community Highlight</h3>
+      <p>No trending issues right now</p>
+    </div>
+  </section>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <a href="dashboard.html" class="active">🏠 Dashboard</a>
+    <a href="report.html">➕ Report</a>
+    <a href="anonymous.html">🙈 Anonymous</a>
+    <a href="myreport.html">📄 My Reports</a>
+    <a href="profile.html">👤 Profile</a>
+  </nav>
+    <script src="script.js"></script>
+  </body>
+  </html>
