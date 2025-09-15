@@ -160,10 +160,25 @@
      document.getElementById("anonForm").addEventListener("submit", function(event) {
       event.preventDefault(); // prevent default form submission
 
-      // You can add code here to save/report data before redirecting
-
+      // Save report to localStorage
+      const report = {
+        id: Date.now(),
+        title: document.getElementById('title').value,
+        category: document.getElementById('category').value,
+        description: document.getElementById('desc').value,
+        location: document.getElementById('location').value,
+        date: new Date().toLocaleString(),
+        status: 'pending',
+        userEmail: 'anonymous@civic.com'
+      };
+      const reports = JSON.parse(localStorage.getItem('reports') || '[]');
+      reports.push(report);
+      localStorage.setItem('reports', JSON.stringify(reports));
+      if (typeof awardPointsOnReport === 'function') {
+        awardPointsOnReport(report.userEmail);
+      }
       // Redirect to dashboard page
-      window.location.href = "admindashboard.html"; // change to your actual dashboard page
+      window.location.href = "admindashboard.html";
     });
   </script>
 </body>

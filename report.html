@@ -88,6 +88,9 @@ document.getElementById('reportForm').addEventListener('submit', function (e) {
   const reports = JSON.parse(localStorage.getItem('reports') || '[]');
   reports.push(report);
   localStorage.setItem('reports', JSON.stringify(reports));
+  if (typeof awardPointsOnReport === 'function') {
+    awardPointsOnReport(report.userEmail);
+  }
   alert("✅ Report submitted!");
   window.location.href = "myreport.html";
 });

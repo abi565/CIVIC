@@ -30,21 +30,48 @@
     <div class="stats">
       <div class="card">
         <p class="label">Total Reports</p>
-        <p class="value">120</p>
+        <p class="value" id="adminTotalReports">0</p>
       </div>
       <div class="card">
         <p class="label">Pending</p>
-        <p class="value">30</p>
+        <p class="value" id="adminPendingReports">0</p>
       </div>
       <div class="card">
         <p class="label">In Progress</p>
-        <p class="value">45</p>
+        <p class="value" id="adminInProgressReports">0</p>
       </div>
       <div class="card">
         <p class="label">Resolved</p>
-        <p class="value">45</p>
+        <p class="value" id="adminResolvedReports">0</p>
       </div>
     </div>
+<script>
+function getAdminReportCounts() {
+  const reports = JSON.parse(localStorage.getItem('reports') || '[]').filter(r => r.category && r.category.trim() !== '');
+  const total = reports.length;
+  const pending = reports.filter(r => r.status === 'pending').length;
+  const inProgress = reports.filter(r => r.status === 'in progress' || r.status === 'onprocess').length;
+  const resolved = reports.filter(r => r.status === 'resolved' || r.status === 'completed').length;
+  return { total, pending, inProgress, resolved };
+}
+
+function updateAdminStats() {
+  const counts = getAdminReportCounts();
+  document.getElementById('adminTotalReports').textContent = counts.total;
+  document.getElementById('adminPendingReports').textContent = counts.pending;
+  document.getElementById('adminInProgressReports').textContent = counts.inProgress;
+  document.getElementById('adminResolvedReports').textContent = counts.resolved;
+}
+
+// Call on load and after status change
+document.addEventListener('DOMContentLoaded', updateAdminStats);
+// Patch into status change in renderAdminReportsGrid
+const origRenderAdminReportsGrid = window.renderAdminReportsGrid;
+window.renderAdminReportsGrid = function() {
+  origRenderAdminReportsGrid();
+  updateAdminStats();
+};
+</script>
 
     <div class="grid">
       <div class="reports">
@@ -126,7 +153,8 @@ function prettyStatus(status) {
 
 function renderAdminReportsGrid() {
   const grid = document.getElementById('adminReportsGrid');
-  const reports = JSON.parse(localStorage.getItem('reports') || '[]');
+  // Only show reports with a non-empty category
+  const reports = JSON.parse(localStorage.getItem('reports') || '[]').filter(r => r.category && r.category.trim() !== '');
   if (!reports.length) {
     grid.innerHTML = '<div style="color:#888;text-align:center;">No reports found.</div>';
     return;
@@ -152,14 +180,20 @@ function renderAdminReportsGrid() {
   `).join('');
 
   // Add event listeners for status change
-  grid.querySelectorAll('.admin-status-select').forEach(sel => {
+  grid.querySelectorAll('.admin-status-select').forEach((sel, idx) => {
     sel.addEventListener('change', function() {
-      const idx = parseInt(this.getAttribute('data-idx'));
-      const reports = JSON.parse(localStorage.getItem('reports') || '[]');
-      if (reports[idx]) {
-        reports[idx].status = this.value;
-        localStorage.setItem('reports', JSON.stringify(reports));
-        renderAdminReportsGrid();
+      // Find the correct report in the filtered list, then update the original reports array
+      const filteredReports = JSON.parse(localStorage.getItem('reports') || '[]').filter(r => r.category && r.category.trim() !== '');
+      const allReports = JSON.parse(localStorage.getItem('reports') || '[]');
+      const reportToUpdate = filteredReports[idx];
+      if (reportToUpdate) {
+        // Find the index in the original array
+        const origIdx = allReports.findIndex(r => r.id === reportToUpdate.id);
+        if (origIdx !== -1) {
+          allReports[origIdx].status = this.value;
+          localStorage.setItem('reports', JSON.stringify(allReports));
+          renderAdminReportsGrid();
+        }
       }
     });
   });

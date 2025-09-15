@@ -1,3 +1,43 @@
+// --- Points and Leaderboard Logic ---
+const POINTS_PER_REPORT = 10;
+const USER_EMAIL = "abiioff565@gmail.com"; // Replace with actual logged-in user
+
+function getUserPoints(email) {
+  const points = JSON.parse(localStorage.getItem('userPoints') || '{}');
+  return points[email] || 0;
+}
+
+function addUserPoints(email, pts) {
+  const points = JSON.parse(localStorage.getItem('userPoints') || '{}');
+  points[email] = (points[email] || 0) + pts;
+  localStorage.setItem('userPoints', JSON.stringify(points));
+}
+
+function updateLeaderboard() {
+  const points = JSON.parse(localStorage.getItem('userPoints') || '{}');
+  const users = Object.entries(points).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const list = document.getElementById('leaderboardList');
+  if (!list) return;
+  list.innerHTML = users.length ? users.map(([email, pts], i) => `<li><strong>${i+1}.</strong> ${email.split('@')[0]} <span style='color:#2e7d6b;font-weight:600;'>${pts} pts</span></li>`).join('') : '<li>No data yet</li>';
+}
+
+function updateUserPointsUI() {
+  const el = document.getElementById('userPoints');
+  if (el) el.textContent = getUserPoints(USER_EMAIL) + ' points 🎉';
+}
+
+// Call on dashboard load
+document.addEventListener('DOMContentLoaded', function() {
+  updateLeaderboard();
+  updateUserPointsUI();
+});
+
+// Award points when a report is added (patch report.html and anonymous.html to call this)
+function awardPointsOnReport(email) {
+  addUserPoints(email, POINTS_PER_REPORT);
+  updateLeaderboard();
+  updateUserPointsUI();
+}
 function login(event) {
   event.preventDefault();
   window.location.href = "dashboard.html"; // Redirect after login
@@ -34,12 +74,14 @@ if (document.location.pathname.endsWith('totalreports.html')) {
 }
 
 // Count reports by status
-function getReportCounts(community = 'A') {
+function getReportCounts() {
   syncReportsFromStorage();
-  const total = window.reports.filter(r => !community || r.community === community).length;
-  const pending = window.reports.filter(r => (!community || r.community === community) && r.status === 'pending').length;
-  const inProgress = window.reports.filter(r => (!community || r.community === community) && (r.status === 'in progress' || r.status === 'onprocess')).length;
-  const resolved = window.reports.filter(r => (!community || r.community === community) && (r.status === 'resolved' || r.status === 'completed')).length;
+  // Only count reports with a non-empty category
+  const validReports = window.reports.filter(r => r.category && r.category.trim() !== '');
+  const total = validReports.length;
+  const pending = validReports.filter(r => r.status === 'pending').length;
+  const inProgress = validReports.filter(r => r.status === 'in progress' || r.status === 'onprocess').length;
+  const resolved = validReports.filter(r => r.status === 'resolved' || r.status === 'completed').length;
   return { total, pending, inProgress, resolved };
 }
 
