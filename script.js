@@ -3,16 +3,15 @@ function login(event) {
   window.location.href = "dashboard.html"; // Redirect after login
 }
 
-// Dummy data for demonstration (replace with real data fetching as needed)
-window.reports = [
-  { id: 1, status: 'pending', community: 'A', title: 'Pothole on Main St', description: 'Large pothole causing traffic.' },
-  { id: 2, status: 'resolved', community: 'A', title: 'Streetlight Out', description: 'Streetlight not working near park.' },
-  { id: 3, status: 'in progress', community: 'A', title: 'Overflowing Garbage', description: 'Garbage bin not cleared.' },
-  { id: 4, status: 'pending', community: 'A', title: 'Broken Bench', description: 'Bench in playground is broken.' },
-  { id: 5, status: 'resolved', community: 'A', title: 'Water Leakage', description: 'Leakage near community hall.' },
-  { id: 6, status: 'in progress', community: 'A', title: 'Blocked Drain', description: 'Drain blocked after rain.' },
-  { id: 7, status: 'pending', community: 'A', title: 'Damaged Signboard', description: 'Signboard at entrance is damaged.' },
-];
+
+// Always sync window.reports with localStorage
+function syncReportsFromStorage() {
+  window.reports = JSON.parse(localStorage.getItem('reports') || '[]');
+}
+syncReportsFromStorage();
+
+// Listen for storage changes (multi-tab)
+window.addEventListener('storage', syncReportsFromStorage);
 
 // If on totalreports.html, render the reports list
 if (document.location.pathname.endsWith('totalreports.html')) {
@@ -36,10 +35,11 @@ if (document.location.pathname.endsWith('totalreports.html')) {
 
 // Count reports by status
 function getReportCounts(community = 'A') {
-  const total = window.reports.filter(r => r.community === community).length;
-  const pending = window.reports.filter(r => r.community === community && r.status === 'pending').length;
-  const inProgress = window.reports.filter(r => r.community === community && r.status === 'in progress').length;
-  const resolved = window.reports.filter(r => r.community === community && r.status === 'resolved').length;
+  syncReportsFromStorage();
+  const total = window.reports.filter(r => !community || r.community === community).length;
+  const pending = window.reports.filter(r => (!community || r.community === community) && r.status === 'pending').length;
+  const inProgress = window.reports.filter(r => (!community || r.community === community) && (r.status === 'in progress' || r.status === 'onprocess')).length;
+  const resolved = window.reports.filter(r => (!community || r.community === community) && (r.status === 'resolved' || r.status === 'completed')).length;
   return { total, pending, inProgress, resolved };
 }
 
@@ -85,4 +85,32 @@ document.addEventListener('DOMContentLoaded', function() {
   document.getElementById('resolvedReportsBtn').onclick = () => {
     window.location.href = 'resolved.html';
   };
+});
+// Initialize the map
+var map = L.map('map').setView([20.5937, 78.9629], 5); // Centered on India (lat, lng, zoom)
+
+// Add OpenStreetMap tiles
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '© OpenStreetMap contributors'
+}).addTo(map);
+
+// Example marker
+var marker = L.marker([13.0827, 80.2707]).addTo(map); // Chennai
+marker.bindPopup("<b>Reported Issue</b><br>Pothole in Chennai").openPopup();
+// 1. Initialize the map
+var map = L.map('map').setView([20.5937, 78.9629], 5); // Center on India
+
+// 2. Add OpenStreetMap tiles
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '© OpenStreetMap contributors'
+}).addTo(map);
+
+// 3. Add markers from sample data
+const reports = [
+  { lat: 13.0827, lng: 80.2707, desc: "Pothole in Chennai" },
+  { lat: 12.9716, lng: 77.5946, desc: "Garbage issue in Bangalore" }
+];
+
+reports.forEach(r => {
+  L.marker([r.lat, r.lng]).addTo(map).bindPopup(r.desc);
 });
