@@ -1,99 +1,304 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Report an Issue – CivicReport</title>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?display=swap&family=Inter:wght@400;500;700;900&family=Noto+Sans:wght@400;500;700;900" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<style type="text/tailwindcss">
-:root { --primary-color: #137fec; }
-body { font-family: Inter, "Noto Sans", sans-serif; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report an Issue – CivicReport</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?display=swap&family=Inter:wght@400;500;700;900&family=Noto+Sans:wght@400;500;700;900" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <style type="text/tailwindcss">
+    :root { --primary-color: #137fec; }
+    body { font-family: Inter, "Noto Sans", sans-serif; }
+ 
+    @keyframes pulse-dot {
+      0%, 80%, 100% { opacity: 0.2; transform: scale(0.8); }
+      40% { opacity: 1; transform: scale(1); }
+    }
+    .dot { animation: pulse-dot 1.2s ease-in-out infinite; }
+    .dot:nth-child(2) { animation-delay: 0.2s; }
+    .dot:nth-child(3) { animation-delay: 0.4s; }
+ 
+    @keyframes slide-in {
+      from { opacity: 0; transform: translateY(-6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .slide-in { animation: slide-in 0.25s ease-out forwards; }
+  </style>
 </head>
-
 <body class="bg-gray-50">
-<header class="flex justify-between items-center p-5 bg-white shadow">
-  <h1 class="text-2xl font-bold text-teal-700 tracking-wide">CivicReport</h1>
-  <div class="text-gray-600">Abinaya i | abiioff565@gmail.com 👤</div>
-</header>
-
-<main class="bg-white max-w-2xl mx-auto p-8">
-  <h2 class="text-3xl font-bold text-gray-900">Report an Issue</h2>
-  <p class="mt-2 text-gray-600">Fill out the form below to submit a new issue report.</p>
-
-  <form id="reportForm" class="mt-8 space-y-6">
-    <div>
-      <label for="title" class="block text-sm font-medium text-gray-700">Title</label>
-      <input id="title" name="title" type="text" required
-        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[var(--primary-color)] focus:ring-[var(--primary-color)] sm:text-sm"
-        placeholder="e.g., Pothole on Main Street">
-    </div>
-
-    <div>
-      <label for="description" class="block text-sm font-medium text-gray-700">Description</label>
-      <textarea id="description" name="description" rows="4" required
-        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[var(--primary-color)] focus:ring-[var(--primary-color)] sm:text-sm"
-        placeholder="Please provide as much detail as possible."></textarea>
-    </div>
-
-    <div>
-      <label for="category" class="block text-sm font-medium text-gray-700">Category</label>
-      <select id="category" name="category" required
-        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[var(--primary-color)] focus:ring-[var(--primary-color)] sm:text-sm">
-        <option value="">Select a category</option>
-        <option>Road Damage</option>
-        <option>Streetlight Outage</option>
-        <option>Public Vandalism</option>
-        <option>Other</option>
-      </select>
-    </div>
-
-    <div>
-      <label for="location" class="block text-sm font-medium text-gray-700">Location</label>
-      <input id="location" name="location" type="text" required
-        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[var(--primary-color)] focus:ring-[var(--primary-color)] sm:text-sm"
-        placeholder="e.g., Near 123 Main St, Anytown">
-    </div>
-
-    <div>
-      <label class="block text-sm font-medium text-gray-700">Photo</label>
-      <input id="photo" name="photo" type="file"
-        class="mt-2 block w-full text-sm text-gray-700 file:mr-4 file:py-2 file:px-4
-               file:rounded-md file:border-0 file:text-sm file:font-semibold
-               file:bg-[var(--primary-color)] file:text-white hover:file:bg-blue-600">
-    </div>
-
-    <button type="submit"
-      class="flex w-full justify-center rounded-md bg-[var(--primary-color)] py-3 px-4 text-base font-medium text-white shadow hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--primary-color)]">
-      Submit Report
-    </button>
-  </form>
-</main>
-
-<script>
-document.getElementById('reportForm').addEventListener('submit', function (e) {
-  e.preventDefault();
-  const fd = new FormData(this);
-  const report = {};
-  fd.forEach((v, k) => report[k] = v);
-  report.id = Date.now();
-  report.date = new Date().toLocaleString();
-  report.status = "pending";
-  report.userEmail = "abiioff565@gmail.com"; // Set to current user
-
-  const reports = JSON.parse(localStorage.getItem('reports') || '[]');
-  reports.push(report);
-  localStorage.setItem('reports', JSON.stringify(reports));
-  if (typeof awardPointsOnReport === 'function') {
-    awardPointsOnReport(report.userEmail);
-  }
-  alert("✅ Report submitted!");
-  window.location.href = "myreport.html";
-});
-</script>
+ 
+  <header class="flex justify-between items-center p-5 bg-white shadow">
+    <h1 class="text-2xl font-bold text-teal-700 tracking-wide">CivicReport</h1>
+    <div class="text-gray-600">Abinaya i | abiioff565@gmail.com 👤</div>
+  </header>
+ 
+  <main class="bg-white max-w-2xl mx-auto p-8 mt-6 rounded-lg shadow-sm">
+    <h2 class="text-3xl font-bold text-gray-900">Report an Issue</h2>
+    <p class="mt-2 text-gray-600">Fill out the form below to submit a new issue report.</p>
+ 
+    <form id="reportForm" class="mt-8 space-y-6">
+ 
+      <!-- Title -->
+      <div>
+        <label for="title" class="block text-sm font-medium text-gray-700">Title</label>
+        <input id="title" name="title" type="text" required
+          class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+          placeholder="e.g., Pothole on Main Street">
+      </div>
+ 
+      <!-- Description -->
+      <div>
+        <label for="description" class="block text-sm font-medium text-gray-700">Description</label>
+        <textarea id="description" name="description" rows="4" required
+          class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+          placeholder="Please provide as much detail as possible."></textarea>
+      </div>
+ 
+      <!-- AI Suggestion Banner -->
+      <div id="aiSuggestionBox" class="hidden">
+        <div id="aiLoading" class="hidden flex items-center gap-2 text-sm text-gray-500 bg-blue-50 border border-blue-100 rounded-md px-4 py-3">
+          <span class="material-symbols-outlined text-blue-400 text-base">auto_awesome</span>
+          <span>AI is categorizing your issue</span>
+          <span class="flex gap-1 ml-1">
+            <span class="dot inline-block w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+            <span class="dot inline-block w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+            <span class="dot inline-block w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+          </span>
+        </div>
+ 
+        <div id="aiResult" class="hidden slide-in bg-blue-50 border border-blue-200 rounded-md px-4 py-3">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-2">
+              <span class="material-symbols-outlined text-blue-500 text-base mt-0.5">auto_awesome</span>
+              <div>
+                <p class="text-sm font-semibold text-blue-800">AI Suggestion</p>
+                <p class="text-sm text-blue-700 mt-0.5">
+                  Category: <span id="suggestedCategory" class="font-bold"></span>
+                  <span class="ml-2 text-xs text-blue-500" id="confidenceLabel"></span>
+                </p>
+                <p id="aiReason" class="text-xs text-blue-600 mt-1 italic"></p>
+              </div>
+            </div>
+            <div class="flex gap-2 flex-shrink-0">
+              <button type="button" id="acceptBtn"
+                class="text-xs font-semibold px-3 py-1.5 rounded-md bg-blue-600 text-white hover:bg-blue-700 transition">
+                Apply ✓
+              </button>
+              <button type="button" id="dismissBtn"
+                class="text-xs font-semibold px-3 py-1.5 rounded-md bg-white border border-blue-300 text-blue-600 hover:bg-blue-50 transition">
+                Dismiss
+              </button>
+            </div>
+          </div>
+        </div>
+ 
+        <div id="aiError" class="hidden text-sm text-red-600 bg-red-50 border border-red-200 rounded-md px-4 py-3">
+          <span class="material-symbols-outlined text-red-400 text-base align-middle mr-1">error</span>
+          Could not auto-categorize. Please select manually.
+        </div>
+      </div>
+ 
+      <!-- Category -->
+      <div>
+        <label for="category" class="block text-sm font-medium text-gray-700">Category</label>
+        <select id="category" name="category" required
+          class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
+          <option value="">Select a category</option>
+          <option>Road Damage</option>
+          <option>Streetlight Outage</option>
+          <option>Sanitation &amp; Waste</option>
+          <option>Water &amp; Drainage</option>
+          <option>Public Vandalism</option>
+          <option>Electricity &amp; Power</option>
+          <option>Noise Complaint</option>
+          <option>Parks &amp; Public Spaces</option>
+          <option>Other</option>
+        </select>
+      </div>
+ 
+      <!-- Location -->
+      <div>
+        <label for="location" class="block text-sm font-medium text-gray-700">Location</label>
+        <input id="location" name="location" type="text" required
+          class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+          placeholder="e.g., Near 123 Main St, Anytown">
+      </div>
+ 
+      <!-- Photo -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Photo</label>
+        <input id="photo" name="photo" type="file"
+          class="mt-2 block w-full text-sm text-gray-700 file:mr-4 file:py-2 file:px-4
+            file:rounded-md file:border-0 file:text-sm file:font-semibold
+            file:bg-[#137fec] file:text-white hover:file:bg-blue-600">
+      </div>
+ 
+      <!-- Submit -->
+      <button type="submit"
+        class="flex w-full justify-center rounded-md bg-[#137fec] py-3 px-4 text-base font-medium text-white shadow hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+        Submit Report
+      </button>
+    </form>
+  </main>
+ 
+  <script>
+    // ─── AI Auto-Categorization ───────────────────────────────────────────────
+ 
+    const CATEGORIES = [
+      "Road Damage",
+      "Streetlight Outage",
+      "Sanitation & Waste",
+      "Water & Drainage",
+      "Public Vandalism",
+      "Electricity & Power",
+      "Noise Complaint",
+      "Parks & Public Spaces",
+      "Other"
+    ];
+ 
+    let debounceTimer = null;
+    let currentSuggestion = null;
+ 
+    const titleEl       = document.getElementById('title');
+    const descEl        = document.getElementById('description');
+    const categoryEl    = document.getElementById('category');
+    const suggestionBox = document.getElementById('aiSuggestionBox');
+    const aiLoading     = document.getElementById('aiLoading');
+    const aiResult      = document.getElementById('aiResult');
+    const aiError       = document.getElementById('aiError');
+    const sugCat        = document.getElementById('suggestedCategory');
+    const confLabel     = document.getElementById('confidenceLabel');
+    const aiReason      = document.getElementById('aiReason');
+    const acceptBtn     = document.getElementById('acceptBtn');
+    const dismissBtn    = document.getElementById('dismissBtn');
+ 
+    function showLoading() {
+      suggestionBox.classList.remove('hidden');
+      aiLoading.classList.remove('hidden');
+      aiResult.classList.add('hidden');
+      aiError.classList.add('hidden');
+    }
+ 
+    function showResult(category, confidence, reason) {
+      aiLoading.classList.add('hidden');
+      aiError.classList.add('hidden');
+      aiResult.classList.remove('hidden');
+      // Reset animation
+      aiResult.classList.remove('slide-in');
+      void aiResult.offsetWidth;
+      aiResult.classList.add('slide-in');
+ 
+      sugCat.textContent = category;
+      confLabel.textContent = `(${Math.round(confidence * 100)}% confidence)`;
+      aiReason.textContent = reason;
+      currentSuggestion = category;
+    }
+ 
+    function showError() {
+      aiLoading.classList.add('hidden');
+      aiResult.classList.add('hidden');
+      aiError.classList.remove('hidden');
+    }
+ 
+    function hideSuggestion() {
+      suggestionBox.classList.add('hidden');
+      currentSuggestion = null;
+    }
+ 
+    async function categorize() {
+      const title = titleEl.value.trim();
+      const desc  = descEl.value.trim();
+      if (!title && !desc) { hideSuggestion(); return; }
+ 
+      showLoading();
+ 
+      const prompt = `You are an AI assistant for a civic issue reporting platform.
+Given a report title and description, classify it into exactly ONE of these categories:
+${CATEGORIES.map((c, i) => `${i + 1}. ${c}`).join('\n')}
+ 
+Report Title: "${title}"
+Report Description: "${desc}"
+ 
+Respond ONLY with valid JSON in this exact format (no markdown, no extra text):
+{"category": "<category name>", "confidence": <0.0 to 1.0>, "reason": "<one short sentence why>"}`;
+ 
+      try {
+        const response = await fetch("https://api.anthropic.com/v1/messages", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            model: "claude-sonnet-4-20250514",
+            max_tokens: 150,
+            messages: [{ role: "user", content: prompt }]
+          })
+        });
+ 
+        const data = await response.json();
+        const text = data.content?.map(b => b.text || '').join('').trim();
+        const clean = text.replace(/```json|```/g, '').trim();
+        const parsed = JSON.parse(clean);
+ 
+        if (CATEGORIES.includes(parsed.category) && typeof parsed.confidence === 'number') {
+          showResult(parsed.category, parsed.confidence, parsed.reason);
+        } else {
+          showError();
+        }
+      } catch (err) {
+        console.error('AI categorization error:', err);
+        showError();
+      }
+    }
+ 
+    function triggerCategorize() {
+      const title = titleEl.value.trim();
+      const desc  = descEl.value.trim();
+      // Only trigger if there's meaningful input (at least 10 chars total)
+      if ((title + desc).length < 10) { hideSuggestion(); return; }
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(categorize, 900);
+    }
+ 
+    titleEl.addEventListener('input', triggerCategorize);
+    descEl.addEventListener('input', triggerCategorize);
+ 
+    acceptBtn.addEventListener('click', () => {
+      if (currentSuggestion) {
+        categoryEl.value = currentSuggestion;
+        hideSuggestion();
+        // Brief highlight on the select
+        categoryEl.classList.add('ring-2', 'ring-blue-400');
+        setTimeout(() => categoryEl.classList.remove('ring-2', 'ring-blue-400'), 1500);
+      }
+    });
+ 
+    dismissBtn.addEventListener('click', hideSuggestion);
+ 
+    // ─── Form Submit ──────────────────────────────────────────────────────────
+ 
+    document.getElementById('reportForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const fd = new FormData(this);
+      const report = {};
+      fd.forEach((v, k) => report[k] = v);
+      report.id     = Date.now();
+      report.date   = new Date().toLocaleString();
+      report.status = "pending";
+      report.userEmail = "abiioff565@gmail.com";
+ 
+      const reports = JSON.parse(localStorage.getItem('reports') || '[]');
+      reports.push(report);
+      localStorage.setItem('reports', JSON.stringify(reports));
+ 
+      if (typeof awardPointsOnReport === 'function') {
+        awardPointsOnReport(report.userEmail);
+      }
+ 
+      alert("✅ Report submitted!");
+      window.location.href = "myreport.html";
+    });
+  </script>
 </body>
 </html>
